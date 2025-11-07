@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindEase - Mood Tracker</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+h1 { margin: 20px 0; color: #333; }
+.container {
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  margin: 30px auto;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+button {
+  margin: 5px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.happy { background: #ffb347; }
+.sad { background: #89cff0; }
+.stressed { background: #ff6961; }
+.relaxed { background: #77dd77; }
+#log { margin-top: 15px; }
+</style>
+</head>
+<body>
+<h1>🌿 MindEase</h1>
+<div class="container">
+  <p>Select your mood for today:</p>
+  <button class="happy" onclick="saveMood('😊 Happy')">Happy</button>
+  <button class="sad" onclick="saveMood('😢 Sad')">Sad</button>
+  <button class="stressed" onclick="saveMood('😤 Stressed')">Stressed</button>
+  <button class="relaxed" onclick="saveMood('😌 Relaxed')">Relaxed</button>
+  <div id="log"></div>
+  <p id="quote"></p>
+</div>
+
+<script>
+let moods = JSON.parse(localStorage.getItem('moods')) || [];
+
+function saveMood(mood) {
+  const today = new Date().toLocaleDateString();
+  moods.push({date: today, mood});
+  localStorage.setItem('moods', JSON.stringify(moods));
+  renderLog();
+  randomQuote();
+}
+
+function renderLog() {
+  const log = document.getElementById('log');
+  log.innerHTML = "<h3>Your Mood Log:</h3>";
+  moods.slice(-5).reverse().forEach(m => {
+    log.innerHTML += `<p>${m.date}: ${m.mood}</p>`;
+  });
+}
+
+function randomQuote() {
+  const quotes = [
+    "Breathe. You’re doing great.",
+    "Small steps every day matter.",
+    "It’s okay to rest.",
+    "Happiness is homemade.",
+    "Keep going — you’re growing!"
+  ];
+  document.getElementById('quote').textContent =
+    quotes[Math.floor(Math.random() * quotes.length)];
+}
+
+renderLog();
+randomQuote();
+</script>
+</body>
+</html>
